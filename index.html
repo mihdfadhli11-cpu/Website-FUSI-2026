@@ -295,11 +295,103 @@
     .division-card {
       background-color: #FFFFFF !important;
       opacity: 1 !important;
+      position: relative;
+      min-height: 19rem;
+      overflow: hidden;
+      align-items: flex-start !important;
+      text-align: left !important;
+      border-radius: 0.75rem !important;
+      border: 1px solid rgba(10, 60, 145, 0.12) !important;
+      box-shadow: 0 14px 34px -24px rgba(4, 24, 61, 0.48) !important;
     }
     .division-card:hover {
-      border-color: rgba(212, 175, 55, 0.75);
-      box-shadow: 0 24px 48px -18px rgba(4, 24, 61, 0.45),
-                  0 0 0 1px rgba(242, 206, 91, 0.35);
+      border-color: rgba(212, 175, 55, 0.72) !important;
+      box-shadow: 0 20px 42px -24px rgba(4, 24, 61, 0.58) !important;
+    }
+    .division-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: #D4AF37;
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.45s var(--ease-cinematic);
+    }
+    .division-card:hover::before,
+    .division-card:focus-visible::before {
+      transform: scaleY(1);
+    }
+    .division-index {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      gap: 0.65rem;
+      margin-bottom: 2.25rem;
+      color: #D4AF37;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      line-height: 1;
+    }
+    .division-index::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: rgba(10, 60, 145, 0.12);
+    }
+    .division-title {
+      max-width: 13rem;
+      min-height: 4.25rem;
+      margin: 0;
+      color: #062359;
+      font-size: clamp(1.28rem, 1.55vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+    }
+    .division-kicker {
+      margin-top: 0.85rem;
+      color: #125BC4;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .division-description {
+      max-width: 17rem;
+      margin-top: 1.15rem;
+      color: #64748B;
+      font-size: 0.82rem;
+      line-height: 1.65;
+    }
+    .division-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: auto;
+      padding-top: 1.35rem;
+      color: #062359;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .division-link span:last-child {
+      transition: transform 0.35s var(--ease-cinematic);
+    }
+    .division-card:hover .division-link span:last-child,
+    .division-card:focus-visible .division-link span:last-child {
+      transform: translateX(4px);
+    }
+    @media (max-width: 639px) {
+      .division-card {
+        min-height: 17.5rem;
+      }
+      .division-index {
+        margin-bottom: 1.75rem;
+      }
     }
 
     /* ========================================
@@ -903,18 +995,19 @@
           </div>
         </div>
 
-        <!-- 4 KARTU DIVISI — Putih Bersih Solid 100% + Animasi Ombak (Klik untuk Filter Duta) -->
-        <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <!-- Direktori Divisi -->
+        <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
           <div class="reveal flex" style="transition-delay: 0.04s;">
             <div class="wave-float flex w-full" style="animation-delay: 0s;">
               <button type="button" data-jump-filter="Executive Board" aria-label="Lihat anggota Executive Board"
-                      class="card-lift division-card cursor-pointer w-full rounded-2xl px-6 pt-8 pb-7 text-center shadow-xl border border-white flex flex-col items-center justify-start focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F2CE5B]">
-                <span class="text-[11px] font-bold tracking-[0.24em] text-[#D4AF37] mb-3">01</span>
-                <h3 class="text-[17px] font-bold text-[#062359] leading-[1.28] tracking-[-0.01em] min-h-[2.8rem] flex items-center justify-center">Executive Board</h3>
-                <p class="mt-1.5 text-xs font-normal text-[#0A3C91]">BPH (Ketua, Sekretaris, Bendahara)</p>
-                <p class="mt-4 text-[13px] font-light text-slate-600 leading-[1.6]">
+                      class="card-lift division-card cursor-pointer w-full px-7 py-7 flex flex-col justify-start focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]">
+                <span class="division-index">01</span>
+                <h3 class="division-title">Executive Board</h3>
+                <p class="division-kicker">Ketua · Sekretaris · Bendahara</p>
+                <p class="division-description">
                   Pengarah kebijakan, tata kelola organisasi, koordinasi lintas divisi, dan persetujuan resmi.
                 </p>
+                <span class="division-link"><span>Lihat anggota</span><span aria-hidden="true">→</span></span>
               </button>
             </div>
           </div>
@@ -922,13 +1015,14 @@
           <div class="reveal flex" style="transition-delay: 0.12s;">
             <div class="wave-float flex w-full" style="animation-delay: 0.32s;">
               <button type="button" data-jump-filter="PRP" aria-label="Lihat anggota Public Relations & Partnerships"
-                      class="card-lift division-card cursor-pointer w-full rounded-2xl px-6 pt-8 pb-7 text-center shadow-xl border border-white flex flex-col items-center justify-start focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F2CE5B]">
-                <span class="text-[11px] font-bold tracking-[0.24em] text-[#D4AF37] mb-3">02</span>
-                <h3 class="text-[17px] font-bold text-[#062359] leading-[1.28] tracking-[-0.01em] min-h-[2.8rem] flex items-center justify-center">Public Relations &amp; Partnerships</h3>
-                <p class="mt-1.5 text-xs font-normal text-[#0A3C91]">PRP &bull; Relasi &amp; Kemitraan</p>
-                <p class="mt-4 text-[13px] font-light text-slate-600 leading-[1.6]">
+                      class="card-lift division-card cursor-pointer w-full px-7 py-7 flex flex-col justify-start focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]">
+                <span class="division-index">02</span>
+                <h3 class="division-title">Public Relations &amp; Partnerships</h3>
+                <p class="division-kicker">PRP · Relasi · Kemitraan</p>
+                <p class="division-description">
                   Menjaga relasi eksternal, mengelola narahubung resmi, serta kerja sama media partner.
                 </p>
+                <span class="division-link"><span>Lihat anggota</span><span aria-hidden="true">→</span></span>
               </button>
             </div>
           </div>
@@ -936,13 +1030,14 @@
           <div class="reveal flex" style="transition-delay: 0.2s;">
             <div class="wave-float flex w-full" style="animation-delay: 0.64s;">
               <button type="button" data-jump-filter="CMC" aria-label="Lihat anggota Creative Media & Communications"
-                      class="card-lift division-card cursor-pointer w-full rounded-2xl px-6 pt-8 pb-7 text-center shadow-xl border border-white flex flex-col items-center justify-start focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F2CE5B]">
-                <span class="text-[11px] font-bold tracking-[0.24em] text-[#D4AF37] mb-3">03</span>
-                <h3 class="text-[17px] font-bold text-[#062359] leading-[1.28] tracking-[-0.01em] min-h-[2.8rem] flex items-center justify-center">Creative Media &amp; Communications</h3>
-                <p class="mt-1.5 text-xs font-normal text-[#0A3C91]">CMC &bull; PDD &amp; Publikasi Digital</p>
-                <p class="mt-4 text-[13px] font-light text-slate-600 leading-[1.6]">
+                      class="card-lift division-card cursor-pointer w-full px-7 py-7 flex flex-col justify-start focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]">
+                <span class="division-index">03</span>
+                <h3 class="division-title">Creative Media &amp; Communications</h3>
+                <p class="division-kicker">CMC · PDD · Publikasi Digital</p>
+                <p class="division-description">
                   Mengelola media sosial resmi, desain visual, video, dokumentasi, dan konsistensi identitas biru-emas.
                 </p>
+                <span class="division-link"><span>Lihat anggota</span><span aria-hidden="true">→</span></span>
               </button>
             </div>
           </div>
@@ -950,13 +1045,14 @@
           <div class="reveal flex" style="transition-delay: 0.28s;">
             <div class="wave-float flex w-full" style="animation-delay: 0.96s;">
               <button type="button" data-jump-filter="PTD" aria-label="Lihat anggota People & Talent Development"
-                      class="card-lift division-card cursor-pointer w-full rounded-2xl px-6 pt-8 pb-7 text-center shadow-xl border border-white flex flex-col items-center justify-start focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F2CE5B]">
-                <span class="text-[11px] font-bold tracking-[0.24em] text-[#D4AF37] mb-3">04</span>
-                <h3 class="text-[17px] font-bold text-[#062359] leading-[1.28] tracking-[-0.01em] min-h-[2.8rem] flex items-center justify-center">People &amp; Talent Development</h3>
-                <p class="mt-1.5 text-xs font-normal text-[#0A3C91]">PTD &bull; PSDM &amp; Pengembangan</p>
-                <p class="mt-4 text-[13px] font-light text-slate-600 leading-[1.6]">
+                      class="card-lift division-card cursor-pointer w-full px-7 py-7 flex flex-col justify-start focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]">
+                <span class="division-index">04</span>
+                <h3 class="division-title">People &amp; Talent Development</h3>
+                <p class="division-kicker">PTD · PSDM · Pengembangan</p>
+                <p class="division-description">
                   Penguatan kapasitas internal, kekompakan tim, dan pendampingan peran seluruh anggota duta.
                 </p>
+                <span class="division-link"><span>Lihat anggota</span><span aria-hidden="true">→</span></span>
               </button>
             </div>
           </div>
