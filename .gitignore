@@ -1,2 +1,10 @@
 .vercel
 .env*
+
+# Cadangan dan aset sumber beresolusi tinggi
+backup-fusi-asli/
+"Belakang (baju hitam)/"
+"Depan (selempang)/"
+"Depan Kompres/"
+"FOTO BERSAMA.jpg"
+"LOGO DUTA FUSI.png"
