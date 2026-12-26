@@ -919,6 +919,7 @@
     @keyframes introPop { to { opacity: 1; transform: scale(1); } }
     @keyframes introUp { to { opacity: 1; transform: translate3d(0, 0, 0); } }
 
+
     /* Accessibility: Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -960,6 +961,7 @@
     <p class="intro-sub">Angkatan Perdana 2026</p>
     <button id="introSkip" type="button" class="intro-skip">Lewati</button>
   </div>
+
 
 
   <!-- NAVBAR STICKY -->
@@ -1594,7 +1596,9 @@
     (function initIntro() {
       const root = document.documentElement;
       const screenEl = document.getElementById("introScreen");
-      if (!root.classList.contains("intro-on") || !screenEl) return;
+      if (!root.classList.contains("intro-on") || !screenEl) {
+        return;
+      }
       let finished = false;
       function finish() {
         if (finished) return;
