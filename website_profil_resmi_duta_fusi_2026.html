@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duta FUSI 2026 — UIN Maulana Malik Ibrahim Malang</title>
+  <meta name="description" content="Website profil resmi Paguyuban Duta Fakultas Ushuluddin dan Studi Islam (Duta FUSI) UIN Maulana Malik Ibrahim Malang — Angkatan Perdana 2026." />
+  <link rel="icon" type="image/png" href="LOGO DUTA FUSI.png" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --navy-deep: #062359;
+      --royal-blue: #0A3C91;
+      --vibrant-blue: #125BC4;
+      --accent-blue: #2D7DE8;
+      --gold: #D4AF37;
+      --gold-light: #F2CE5B;
+      --bg-light: #F5F8FD;
+    }
+
+    /* Helvetica Family 100% Menyeluruh */
+    *, html, body, div, span, p, a, button, h1, h2, h3, h4, h5, h6, input, label {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--navy-deep);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ========================================
+       MARQUEE TICKER — Ultra Smooth
+    ======================================== */
+    .marquee-container {
+      overflow: hidden;
+      white-space: nowrap;
+      width: 100%;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: dutaMarquee 36s linear infinite !important;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    .marquee-content {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    @keyframes dutaMarquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* ========================================
+       SCROLL REVEAL — Cinematic Smooth
+    ======================================== */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0) scale(0.985);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* ========================================
+       ANIMASI OMBAK — Lembut & Tenang
+    ======================================== */
+    @keyframes waveFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -8px, 0); }
+    }
+    .wave-card {
+      will-change: transform;
+      animation: waveFloat 4.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.45s ease;
+    }
+    .wave-card:hover {
+      animation-play-state: paused;
+      transform: translate3d(0, -10px, 0) scale(1.03);
+    }
+
+    /* ========================================
+       LIQUID / SPECULAR GLASS 3D (Media Sosial)
+    ======================================== */
+    .liquid-glass {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(212, 175, 55, 0.08) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow:
+        0 18px 36px -12px rgba(3, 15, 40, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65),
+        inset 0 -1px 2px rgba(45, 125, 232, 0.35),
+        inset 1px 0 1px rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+    }
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+      pointer-events: none;
+    }
+    .liquid-glass::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -40%;
+      width: 120%;
+      height: 90%;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.22) 0%, transparent 70%);
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+    .liquid-glass:hover {
+      border-color: rgba(242, 206, 91, 0.85);
+      box-shadow:
+        0 24px 44px -12px rgba(3, 15, 40, 0.7),
+        0 0 24px rgba(242, 206, 91, 0.22),
+        inset 0 1px 2px rgba(255, 255, 255, 0.85),
+        inset 0 -1px 3px rgba(242, 206, 91, 0.35);
+    }
+
+    /* ========================================
+       3D AUTO-FLIP LOOPING (Foto Duta)
+    ======================================== */
+    .flip-perspective {
+      perspective: 1200px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      will-change: transform;
+      animation: autoFlipSmooth 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .flip-perspective:hover .flip-inner {
+      animation-play-state: paused;
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+    @keyframes autoFlipSmooth {
+      0%, 38% { transform: rotateY(0deg); }
+      50%, 88% { transform: rotateY(180deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    /* ========================================
+       HERO EDITORIAL FROSTED TEXT & PILL
+    ======================================== */
+    .hero-frosted {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.45);
+      text-shadow: 0 10px 40px rgba(6, 35, 89, 0.35);
+      user-select: none;
+    }
+    .hero-pill {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(6, 35, 89, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-pill:hover {
+      transform: translate3d(0, -3px, 0);
+    }
+
+    /* Animasi Modal */
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    .modal-panel {
+      animation: modalFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR STICKY -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#062359]/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <img src="LOGO DUTA FUSI.png" alt="Logo Duta FUSI UIN Malang"
+             class="h-10 w-10 object-contain drop-shadow-md transition-transform duration-500 ease-out group-hover:scale-105" />
+        <div class="leading-tight">
+          <span class="block text-sm font-bold tracking-wide text-white">DUTA FUSI</span>
+          <span class="block text-[10px] font-light tracking-widest text-[#F2CE5B] uppercase">UIN Malang 2026</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-normal text-white/90">
+        <a href="#tentang" class="hover:text-[#F2CE5B] transition-colors duration-300">Tentang &amp; Divisi</a>
+        <a href="#duta" class="hover:text-[#F2CE5B] transition-colors duration-300">10 Duta</a>
+        <a href="#sosmed" class="hover:text-[#F2CE5B] transition-colors duration-300">Media Sosial</a>
+        <a href="#kontak" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F2CE5B] text-[#062359] font-bold text-xs tracking-wide hover:brightness-105 transition-all duration-300">
+          Hubungi Kami
+        </a>
+      </nav>
+    </div>
+
+    <!-- MARQUEE TICKER -->
+    <div class="marquee-container bg-gradient-to-r from-[#062359] via-[#0A3C91] to-[#062359] border-t border-white/10 py-2">
+      <div class="marquee-track text-[11px] font-normal tracking-[0.22em] text-white/95 uppercase">
+        <div class="marquee-content">
+          <span class="mx-6">DUTA FUSI 2026</span><span class="text-[#F2CE5B]">✦</span>
+          <span class="mx-6">ANGKATAN PERDANA</span><span class="text-[#F2CE5B]">✦</span>
+          <span class="mx-6">FAKULTAS USHULUDDIN &amp; STUDI ISLAM</span><span class="text-[#F2CE5B]">✦</span>
+          <span class="mx-6">UIN MAULANA MALIK IBRAHIM MALANG</span><span class="text-[#F2CE5B]">✦</span>
+          <span class="mx-6">@DUTAFUSIUINMLG</span><span class="text-[#F2CE5B]">✦</span>
+        </div>
+        <div class="marquee-content" aria-hidden="true">
+          <span class="mx-6">DUTA FUSI 2026</span><span class="text-[#F2CE5B]">✦</span>
+          <span class="mx-6">ANGKATAN PERDANA</span><span class="text-[#F2CE5B]">✦</span>
+          <span class="mx-6">FAKULTAS USHULUDDIN &amp; STUDI ISLAM</span><span class="text-[#F2CE5B]">✦</span>
+          <span class="mx-6">UIN MAULANA MALIK IBRAHIM MALANG</span><span class="text-[#F2CE5B]">✦</span>
+          <span class="mx-6">@DUTAFUSIUINMLG</span><span class="text-[#F2CE5B]">✦</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY HERO CURTAIN REVEAL -->
+  <section class="sticky top-0 z-10 h-screen w-full overflow-hidden bg-[#062359]">
+    <img src="IMG_0014.jpg" alt="Foto Bersama 10 Duta FUSI 2026"
+         class="absolute inset-0 w-full h-full object-cover object-center opacity-80" />
+    <div class="absolute inset-0 bg-gradient-to-b from-[#062359]/75 via-[#0A3C91]/45 to-[#062359]/92"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto h-full px-6 md:px-10 pt-28 pb-12 flex flex-col justify-between">
+      <div class="flex items-center justify-between">
+        <div class="text-xs font-light tracking-[0.25em] uppercase text-[#F2CE5B]">
+          Paguyuban Resmi • Angkatan Perdana
+        </div>
+        <img src="LOGO DUTA FUSI.png" alt="Emblem Duta FUSI"
+             class="h-12 w-12 md:h-14 md:w-14 object-contain drop-shadow-lg opacity-95" />
+      </div>
+
+      <!-- Komposisi Tipografi Editorial -->
+      <div class="my-auto relative">
+        <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.03] tracking-tight text-white max-w-4xl">
+          Wajah Muda<br />
+          Keilmuan &amp;<br />
+          <span class="relative inline-block text-[#F2CE5B]">
+            Ushuluddin
+            <span class="block h-[3px] w-full bg-[#2D7DE8] mt-1 rounded-full"></span>
+          </span>
+          <span class="inline-block w-[3px] h-9 sm:h-12 md:h-14 bg-[#F2CE5B] align-middle ml-1 animate-pulse"></span>
+        </h1>
+
+        <!-- Watermark Raksasa Frosted -->
+        <div class="mt-2 md:-mt-4 flex flex-wrap items-center gap-3 md:gap-6 relative">
+          <span class="hero-frosted text-[76px] sm:text-[130px] md:text-[180px] font-bold leading-none tracking-tighter">
+            FUSI
+          </span>
+
+          <div class="flex flex-wrap gap-2.5 md:ml-4">
+            <span class="hero-pill px-4 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase text-white">
+              @dutafusiuinmlg
+            </span>
+            <span class="hero-pill px-4 py-1.5 rounded-full text-[11px] font-normal tracking-wider uppercase text-[#F2CE5B]">
+              Angkatan Perdana 2026
+            </span>
+            <span class="hero-pill px-4 py-1.5 rounded-full text-[11px] font-light tracking-wider uppercase text-white/90">
+              UIN Malang
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-end justify-between border-t border-white/20 pt-5">
+        <p class="text-xs sm:text-sm font-light text-white/85 max-w-md leading-relaxed">
+          Representasi resmi mahasiswa Fakultas Ushuluddin dan Studi Islam UIN Maulana Malik Ibrahim Malang.
+        </p>
+        <a href="#tentang" class="hidden sm:inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-[#F2CE5B] hover:translate-y-0.5 transition-transform duration-300">
+          Scroll ↓
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIRAI KONTEN UTAMA (CURTAIN) -->
+  <main class="relative z-20 rounded-t-[2.25rem] md:rounded-t-[3rem] shadow-[0_-25px_70px_rgba(6,35,89,0.55)] overflow-hidden">
+
+    <!-- SECTION: TENTANG & DIVISI -->
+    <section id="tentang" class="bg-gradient-to-b from-[#062359] via-[#0A3C91] to-[#125BC4] text-white py-20 md:py-28 px-5 md:px-10">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-3xl mx-auto text-center reveal">
+          <p class="text-xs font-light tracking-[0.28em] uppercase text-[#F2CE5B] mb-4">
+            Tentang Kami
+          </p>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight text-white">
+            Wajah Muda Keilmuan &amp; Komunikasi Fakultas.
+          </h2>
+          <p class="mt-5 text-sm sm:text-base font-light text-white/85 leading-relaxed">
+            Paguyuban Duta Fakultas Ushuluddin dan Studi Islam (FUSI) UIN Maulana Malik Ibrahim Malang Angkatan Perdana 2026 hadir sebagai jembatan komunikasi, citra positif, serta ruang kolaborasi kreatif di lingkungan kampus dan masyarakat.
+          </p>
+        </div>
+
+        <!-- 4 STATISTIK — Rata Tengah & Proporsional -->
+        <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-6 border-y border-white/15 py-9 reveal">
+          <div class="flex flex-col items-center justify-center text-center">
+            <span class="text-4xl md:text-5xl font-bold text-[#F2CE5B] tabular-nums">10</span>
+            <span class="mt-1.5 text-xs md:text-sm font-light tracking-wide text-white/85">Duta Perdana</span>
+          </div>
+          <div class="flex flex-col items-center justify-center text-center">
+            <span class="text-4xl md:text-5xl font-bold text-[#F2CE5B] tabular-nums">4</span>
+            <span class="mt-1.5 text-xs md:text-sm font-light tracking-wide text-white/85">Divisi Utama</span>
+          </div>
+          <div class="flex flex-col items-center justify-center text-center">
+            <span class="text-4xl md:text-5xl font-bold text-[#F2CE5B] tabular-nums">5</span>
+            <span class="mt-1.5 text-xs md:text-sm font-light tracking-wide text-white/85">Platform Resmi</span>
+          </div>
+          <div class="flex flex-col items-center justify-center text-center">
+            <span class="text-4xl md:text-5xl font-bold text-[#F2CE5B] tabular-nums">2026</span>
+            <span class="mt-1.5 text-xs md:text-sm font-light tracking-wide text-white/85">Angkatan Perdana</span>
+          </div>
+        </div>
+
+        <!-- 4 KARTU DIVISI — Putih Bersih Solid 100% + Animasi Ombak (Tanpa Label CO di Luar) -->
+        <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="wave-card reveal bg-white opacity-100 rounded-2xl p-7 text-center shadow-xl border border-white/80 flex flex-col items-center justify-center" style="animation-delay: 0s;">
+            <span class="text-xs font-bold tracking-[0.2em] text-[#D4AF37] mb-2">01</span>
+            <h3 class="text-lg font-bold text-[#062359] leading-snug">Executive Board</h3>
+            <p class="mt-1 text-xs font-normal text-[#0A3C91]">BPH (Ketua, Sekretaris, Bendahara)</p>
+            <p class="mt-4 text-xs font-light text-slate-600 leading-relaxed">
+              Pengarah kebijakan, tata kelola organisasi, koordinasi lintas divisi, dan persetujuan resmi.
+            </p>
+          </div>
+
+          <div class="wave-card reveal bg-white opacity-100 rounded-2xl p-7 text-center shadow-xl border border-white/80 flex flex-col items-center justify-center" style="animation-delay: 0.25s;">
+            <span class="text-xs font-bold tracking-[0.2em] text-[#D4AF37] mb-2">02</span>
+            <h3 class="text-lg font-bold text-[#062359] leading-snug">Public Relations &amp; Partnerships</h3>
+            <p class="mt-1 text-xs font-normal text-[#0A3C91]">PRP / Humas &amp; Kemitraan</p>
+            <p class="mt-4 text-xs font-light text-slate-600 leading-relaxed">
+              Menjaga relasi eksternal, mengelola narahubung resmi, serta kerja sama media partner.
+            </p>
+          </div>
+
+          <div class="wave-card reveal bg-white opacity-100 rounded-2xl p-7 text-center shadow-xl border border-white/80 flex flex-col items-center justify-center" style="animation-delay: 0.5s;">
+            <span class="text-xs font-bold tracking-[0.2em] text-[#D4AF37] mb-2">03</span>
+            <h3 class="text-lg font-bold text-[#062359] leading-snug">Creative Media &amp; Communications</h3>
+            <p class="mt-1 text-xs font-normal text-[#0A3C91]">CMC / PDD &amp; Publikasi Digital</p>
+            <p class="mt-4 text-xs font-light text-slate-600 leading-relaxed">
+              Mengelola media sosial resmi, desain visual, video, dokumentasi, dan konsistensi identitas biru-emas.
+            </p>
+          </div>
+
+          <div class="wave-card reveal bg-white opacity-100 rounded-2xl p-7 text-center shadow-xl border border-white/80 flex flex-col items-center justify-center" style="animation-delay: 0.75s;">
+            <span class="text-xs font-bold tracking-[0.2em] text-[#D4AF37] mb-2">04</span>
+            <h3 class="text-lg font-bold text-[#062359] leading-snug">People &amp; Talent Development</h3>
+            <p class="mt-1 text-xs font-normal text-[#0A3C91]">PTD / PSDM &amp; Pengembangan</p>
+            <p class="mt-4 text-xs font-light text-slate-600 leading-relaxed">
+              Penguatan kapasitas internal, kekompakan tim, dan pendampingan peran seluruh anggota duta.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: DIREKTORI 10 DUTA (3D Auto-Flip Looping) -->
+    <section id="duta" class="bg-[#F5F8FD] py-20 md:py-28 px-5 md:px-10">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <p class="text-xs font-light tracking-[0.28em] uppercase text-[#125BC4] mb-3">
+            Direktori Resmi
+          </p>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-[#062359] tracking-tight">
+            Kenalan dengan 10 Duta FUSI
+          </h2>
+          <p class="mt-3 text-sm font-light text-slate-600">
+            Klik setiap kartu untuk melihat detail divisi dan peran lengkap masing-masing duta.
+          </p>
+        </div>
+
+        <!-- FILTER DIVISI -->
+        <div id="filterBar" class="mt-10 flex flex-wrap justify-center gap-2.5 reveal">
+          <button data-filter="Semua" class="filter-btn px-5 py-2 rounded-full text-xs font-bold bg-[#062359] text-white transition-all duration-300">Semua</button>
+          <button data-filter="Executive Board" class="filter-btn px-5 py-2 rounded-full text-xs font-normal bg-white text-[#062359] border border-slate-200 hover:border-[#0A3C91] transition-all duration-300">Executive Board</button>
+          <button data-filter="PRP" class="filter-btn px-5 py-2 rounded-full text-xs font-normal bg-white text-[#062359] border border-slate-200 hover:border-[#0A3C91] transition-all duration-300">PRP</button>
+          <button data-filter="CMC" class="filter-btn px-5 py-2 rounded-full text-xs font-normal bg-white text-[#062359] border border-slate-200 hover:border-[#0A3C91] transition-all duration-300">CMC</button>
+          <button data-filter="PTD" class="filter-btn px-5 py-2 rounded-full text-xs font-normal bg-white text-[#062359] border border-slate-200 hover:border-[#0A3C91] transition-all duration-300">PTD</button>
+        </div>
+
+        <!-- GRID 10 KARTU DUTA -->
+        <div id="dutaGrid" class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- SECTION: MEDIA SOSIAL (5 Kotak Persegi Liquid Glass + Ombak) -->
+    <section id="sosmed" class="bg-gradient-to-b from-[#062359] via-[#0A3C91] to-[#062359] text-white py-20 md:py-24 px-5 md:px-10">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-xl mx-auto reveal">
+          <p class="text-xs font-light tracking-[0.28em] uppercase text-[#F2CE5B] mb-2">
+            Kanal Resmi
+          </p>
+          <h2 class="text-3xl md:text-4xl font-bold text-white tracking-tight">
+            @dutafusiuinmlg
+          </h2>
+          <p class="mt-3 text-sm font-light text-white/80">
+            Ikuti dokumentasi, informasi kampus, dan keseruan kami di 5 platform resmi.
+          </p>
+        </div>
+
+        <!-- 5 KOTAK PERSEGI BERJEJER LIMA -->
+        <div class="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-5">
+          <!-- Instagram -->
+          <a href="#instagram" class="liquid-glass wave-card aspect-square rounded-2xl p-5 flex flex-col items-center justify-center text-center group" style="animation-delay: 0s;">
+            <svg class="w-8 h-8 text-white group-hover:text-[#F2CE5B] transition-colors duration-300 mb-3 relative z-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle>
+            </svg>
+            <span class="text-sm font-bold text-white relative z-10">Instagram</span>
+            <span class="text-[11px] font-light text-white/75 mt-1 relative z-10">Feed &amp; Reels</span>
+          </a>
+
+          <!-- TikTok -->
+          <a href="#tiktok" class="liquid-glass wave-card aspect-square rounded-2xl p-5 flex flex-col items-center justify-center text-center group" style="animation-delay: 0.25s;">
+            <svg class="w-8 h-8 text-white group-hover:text-[#F2CE5B] transition-colors duration-300 mb-3 relative z-10" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.86 4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.04-.1Z"/>
+            </svg>
+            <span class="text-sm font-bold text-white relative z-10">TikTok</span>
+            <span class="text-[11px] font-light text-white/75 mt-1 relative z-10">Video Singkat</span>
+          </a>
+
+          <!-- YouTube -->
+          <a href="#youtube" class="liquid-glass wave-card aspect-square rounded-2xl p-5 flex flex-col items-center justify-center text-center group" style="animation-delay: 0.5s;">
+            <svg class="w-8 h-8 text-white group-hover:text-[#F2CE5B] transition-colors duration-300 mb-3 relative z-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+              <polygon points="10,9 16,12 10,15" fill="currentColor"></polygon>
+            </svg>
+            <span class="text-sm font-bold text-white relative z-10">YouTube</span>
+            <span class="text-[11px] font-light text-white/75 mt-1 relative z-10">Dokumentasi</span>
+          </a>
+
+          <!-- Threads -->
+          <a href="#threads" class="liquid-glass wave-card aspect-square rounded-2xl p-5 flex flex-col items-center justify-center text-center group" style="animation-delay: 0.75s;">
+            <svg class="w-8 h-8 text-white group-hover:text-[#F2CE5B] transition-colors duration-300 mb-3 relative z-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm0 0v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4.2 7.6"></path>
+            </svg>
+            <span class="text-sm font-bold text-white relative z-10">Threads</span>
+            <span class="text-[11px] font-light text-white/75 mt-1 relative z-10">Info &amp; Opini</span>
+          </a>
+
+          <!-- Saluran WA -->
+          <a href="#whatsapp-channel" class="liquid-glass wave-card aspect-square rounded-2xl p-5 flex flex-col items-center justify-center text-center group col-span-2 sm:col-span-1" style="animation-delay: 1s;">
+            <svg class="w-8 h-8 text-white group-hover:text-[#F2CE5B] transition-colors duration-300 mb-3 relative z-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"></path>
+            </svg>
+            <span class="text-sm font-bold text-white relative z-10">Saluran WA</span>
+            <span class="text-[11px] font-light text-white/75 mt-1 relative z-10">Update Cepat</span>
+          </a>
+        </div>
+
+        <!-- KOTAK NARAHUBUNG — Putih Bersih Solid 100% Rata Tengah -->
+        <div id="kontak" class="mt-16 max-w-2xl mx-auto reveal">
+          <div class="bg-white opacity-100 rounded-3xl p-8 md:p-10 text-center shadow-2xl border border-white">
+            <p class="text-xs font-light tracking-[0.22em] uppercase text-[#125BC4] mb-2">
+              Narahubung &amp; Kerja Sama
+            </p>
+            <h3 class="text-2xl md:text-3xl font-bold text-[#062359]">
+              Duta Akifah (Humas)
+            </h3>
+            <p class="mt-2 text-sm font-normal text-slate-600">
+              +62 819-9907-6122 &bull; dutafusiuinmlg@gmail.com
+            </p>
+            <a href="#wa-akifah"
+               class="inline-flex items-center justify-center gap-2 mt-6 px-7 py-3 rounded-full bg-gradient-to-r from-[#062359] to-[#125BC4] text-white text-sm font-bold tracking-wide shadow-lg hover:brightness-110 hover:-translate-y-0.5 transition-all duration-300">
+              Hubungi via WA
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#04183d] text-white/80 py-10 px-5 text-center border-t border-white/10">
+      <img src="LOGO DUTA FUSI.png" alt="Logo Duta FUSI UIN Malang"
+           class="h-16 w-16 mx-auto mb-3 object-contain drop-shadow-lg" />
+      <p class="text-sm font-bold text-white tracking-wide">Paguyuban Duta FUSI 2026</p>
+      <p class="text-xs font-light text-white/60 mt-1">
+        Fakultas Ushuluddin &amp; Studi Islam &bull; UIN Maulana Malik Ibrahim Malang
+      </p>
+    </footer>
+  </main>
+
+  <!-- MODAL POP-UP DETAIL DUTA (Label CO Hanya di Dalam Modal) -->
+  <div id="dutaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#062359]/80 backdrop-blur-sm p-4">
+    <div class="modal-panel bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl relative">
+      <button id="closeModal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-[#062359]/85 text-white flex items-center justify-center font-bold hover:bg-[#D4AF37] hover:text-[#062359] transition-colors">
+        ✕
+      </button>
+      <div class="aspect-[4/4.2] bg-slate-100 relative overflow-hidden">
+        <img id="modalImg" src="" alt="" class="w-full h-full object-cover object-top" />
+      </div>
+      <div class="p-6 text-center">
+        <div id="modalBadge" class="inline-block hidden px-3.5 py-1 rounded-full bg-gradient-to-r from-[#062359] to-[#125BC4] text-[#F2CE5B] text-[11px] font-bold tracking-wider uppercase mb-2.5"></div>
+        <h3 id="modalName" class="text-xl font-bold text-[#062359]"></h3>
+        <p id="modalDivision" class="text-sm font-normal text-[#125BC4] mt-1"></p>
+        <p id="modalRole" class="text-xs font-light text-slate-600 mt-3 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Data 10 Duta (Depan: Selempang, Belakang: Baju Hitam)
+    const dutaList = [
+      {
+        name: "Ahmad Mihad Fadhli Robby",
+        shortName: "Duta Mihad",
+        division: "CMC",
+        divisionFull: "Creative Media & Communications",
+        role: "Mengelola media sosial resmi, desain visual, video, dokumentasi, dan konsistensi identitas biru-emas Duta FUSI 2026.",
+        coBadge: "CO CMC",
+        front: "mihad.jpg",
+        back: "mihad_2.jpg",
+        winner: false
+      },
+      {
+        name: "Akifah Nailah Afaf",
+        shortName: "Duta Akifah",
+        division: "PRP",
+        divisionFull: "Public Relations & Partnerships",
+        role: "Menjaga relasi eksternal, mengelola narahubung resmi, serta kerja sama media partner Fakultas Ushuluddin dan Studi Islam.",
+        coBadge: "CO PRP",
+        front: "akifah.jpg",
+        back: "akifah_2.jpg",
+        winner: false
+      },
+      {
+        name: "Ririn",
+        shortName: "Duta Ririn",
+        division: "PTD",
+        divisionFull: "People & Talent Development",
+        role: "Penguatan kapasitas internal, kekompakan tim, dan pendampingan peran seluruh anggota Paguyuban Duta FUSI.",
+        coBadge: "CO PTD",
+        front: "ririn.jpg",
+        back: "ririn_2.jpg",
+        winner: false
+      },
+      {
+        name: "Albab",
+        shortName: "Duta Albab",
+        division: "Executive Board",
+        divisionFull: "Executive Board (BPH)",
+        role: "Pengarah kebijakan, tata kelola organisasi, dan koordinasi strategis lintas divisi Duta FUSI 2026.",
+        coBadge: "",
+        front: "albab.jpg",
+        back: "albab_2.jpg",
+        winner: true
+      },
+      {
+        name: "Rara",
+        shortName: "Duta Rara",
+        division: "Executive Board",
+        divisionFull: "Executive Board (BPH)",
+        role: "Pengarah kebijakan, tata kelola organisasi, dan representasi utama Paguyuban Duta FUSI 2026.",
+        coBadge: "",
+        front: "rara.jpg",
+        back: "rara_2.jpg",
+        winner: true
+      },
+      {
+        name: "Alzani",
+        shortName: "Duta Alzani",
+        division: "PRP",
+        divisionFull: "Public Relations & Partnerships",
+        role: "Mendukung komunikasi eksternal, protokol acara, dan kemitraan strategis fakultas.",
+        coBadge: "",
+        front: "alzani.jpg",
+        back: "alzani_2.jpg",
+        winner: false
+      },
+      {
+        name: "Arya",
+        shortName: "Duta Arya",
+        division: "CMC",
+        divisionFull: "Creative Media & Communications",
+        role: "Produksi konten kreatif, dokumentasi visual, dan publikasi kegiatan resmi Duta FUSI.",
+        coBadge: "",
+        front: "arya.jpg",
+        back: "arya_2.jpg",
+        winner: false
+      },
+      {
+        name: "Auna",
+        shortName: "Duta Auna",
+        division: "PTD",
+        divisionFull: "People & Talent Development",
+        role: "Mendukung pengembangan bakat, pelatihan komunikasi, dan solidaritas internal tim.",
+        coBadge: "",
+        front: "Auna.jpg",
+        back: "auna.jpg",
+        winner: false
+      },
+      {
+        name: "Najia",
+        shortName: "Duta Najia",
+        division: "PRP",
+        divisionFull: "Public Relations & Partnerships",
+        role: "Pengelolaan informasi publik, relasi mahasiswa, dan dukungan narahubung kegiatan.",
+        coBadge: "",
+        front: "najia.jpg",
+        back: "najia_2.jpg",
+        winner: false
+      },
+      {
+        name: "Wildan",
+        shortName: "Duta Wildan",
+        division: "CMC",
+        divisionFull: "Creative Media & Communications",
+        role: "Mendukung publikasi digital, penulisan kreatif, dan dokumentasi visual resmi.",
+        coBadge: "",
+        front: "wildan.jpg",
+        back: "wildan_2.jpg",
+        winner: false
+      }
+    ];
+
+    const grid = document.getElementById("dutaGrid");
+    const modal = document.getElementById("dutaModal");
+    const closeModal = document.getElementById("closeModal");
+
+    function renderDuta(filter = "Semua") {
+      const items = filter === "Semua"
+        ? dutaList
+        : dutaList.filter(d => d.division === filter);
+
+      grid.innerHTML = items.map((d, idx) => `
+        <article
+          onclick="openDutaModal('${d.name.replace(/'/g, "\\'")}')"
+          class="reveal visible cursor-pointer group bg-white rounded-2xl p-3 shadow-md hover:shadow-xl transition-all duration-500 border ${d.winner ? 'border-[#D4AF37] ring-1 ring-[#F2CE5B]/60' : 'border-slate-200/80'}"
+        >
+          <div class="flip-perspective aspect-[3/4] w-full">
+            <div class="flip-inner" style="animation-delay: ${idx * 0.55}s;">
+              <div class="flip-face bg-slate-100">
+                <img src="${d.front}" alt="${d.name}" loading="lazy"
+                     onerror="this.src='data:image/svg+xml;charset=UTF-8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22400%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23e2e8f0%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23062359%22 font-family=%22Helvetica,Arial%22 font-size=%2214%22>${encodeURIComponent(d.shortName)}</text></svg>'"
+                     class="w-full h-full object-cover object-top" />
+              </div>
+              <div class="flip-face flip-back bg-slate-900">
+                <img src="${d.back}" alt="${d.name} - Baju Hitam" loading="lazy"
+                     onerror="this.src='${d.front}'; this.style.filter='grayscale(100%) contrast(1.08)';"
+                     class="w-full h-full object-cover object-top" />
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 pb-1 px-1 text-center">
+            <h3 class="text-sm font-bold text-[#062359] leading-snug group-hover:text-[#125BC4] transition-colors">${d.name}</h3>
+            <p class="text-[11px] font-light text-slate-500 mt-1">${d.divisionFull}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openDutaModal(name) {
+      const d = dutaList.find(item => item.name === name);
+      if (!d) return;
+
+      document.getElementById("modalImg").src = d.front;
+      document.getElementById("modalName").textContent = d.name;
+      document.getElementById("modalDivision").textContent = d.divisionFull;
+      document.getElementById("modalRole").textContent = d.role;
+
+      const badge = document.getElementById("modalBadge");
+      if (d.coBadge) {
+        badge.textContent = d.coBadge;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    closeModal.addEventListener("click", () => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    });
+
+    // Filter Buttons
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.className = "filter-btn px-5 py-2 rounded-full text-xs font-normal bg-white text-[#062359] border border-slate-200 hover:border-[#0A3C91] transition-all duration-300";
+        });
+        btn.className = "filter-btn px-5 py-2 rounded-full text-xs font-bold bg-[#062359] text-white transition-all duration-300";
+        renderDuta(btn.dataset.filter);
+      });
+    });
+
+    // Scroll Reveal Observer + Safety Fallback
+    const revealEls = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+    setTimeout(() => {
+      revealEls.forEach(el => el.classList.add("visible"));
+    }, 1200);
+
+    renderDuta();
+  </script>
+</body>
+</html>
