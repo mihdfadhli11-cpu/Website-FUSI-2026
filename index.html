@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Duta FUSI 2026 — UIN Maulana Malik Ibrahim Malang</title>
+  <script>
+    // Intro tampil sekali per sesi; dilewati jika pengguna memilih animasi dikurangi
+    (function () {
+      try {
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var seen = sessionStorage.getItem("fusiIntroSeen") === "1";
+        var deepLink = location.hash && location.hash !== "#top";
+        if (!reduce && !seen && !deepLink) document.documentElement.classList.add("intro-on", "intro-hold");
+      } catch (e) {}
+    })();
+  </script>
   <meta name="description" content="Website profil resmi Paguyuban Duta Fakultas Ushuluddin dan Studi Islam (Duta FUSI) UIN Maulana Malik Ibrahim Malang — Angkatan Perdana 2026." />
   <meta name="theme-color" content="#062359" />
   <meta name="robots" content="index, follow" />
@@ -308,6 +319,10 @@
       border-color: rgba(212, 175, 55, 0.72) !important;
       box-shadow: 0 20px 42px -24px rgba(4, 24, 61, 0.58) !important;
     }
+    .division-card:focus-visible {
+      border-color: #D4AF37 !important;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.55) !important;
+    }
     .division-card::before {
       content: "";
       position: absolute;
@@ -342,7 +357,7 @@
     }
     .division-title {
       max-width: 13rem;
-      min-height: 4.25rem;
+      min-height: 5rem;
       margin: 0;
       color: #062359;
       font-size: clamp(1.28rem, 1.55vw, 1.5rem);
@@ -798,6 +813,112 @@
       transform: translateY(-1px);
     }
 
+    /* ========================================
+       INTRO PEMBUKA — Logo emas lalu tirai terangkat
+    ======================================== */
+    .intro-screen { display: none; }
+    html.intro-on { overflow: hidden; }
+    html.intro-on .intro-screen {
+      display: flex;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(48% 38% at 50% 43%, rgba(45, 125, 232, 0.38) 0%, rgba(18, 91, 196, 0.12) 42%, transparent 74%),
+        radial-gradient(26% 18% at 50% 38%, rgba(242, 206, 91, 0.09) 0%, transparent 72%),
+        linear-gradient(145deg, #03132f 0%, #062359 48%, #082f70 100%);
+      border-radius: 0 0 2.25rem 2.25rem;
+      box-shadow: 0 30px 70px rgba(4, 24, 61, 0.55);
+      transition: transform 0.95s var(--ease-cinematic);
+      will-change: transform;
+      isolation: isolate;
+    }
+    html.intro-on .intro-screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(125deg, transparent 18%, rgba(255, 255, 255, 0.055) 38%, transparent 54%),
+        radial-gradient(70% 1px at 50% 73%, rgba(242, 206, 91, 0.42), transparent 100%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    html.intro-on .intro-screen::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      left: 50%;
+      top: 44%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      border: 1px solid rgba(255, 255, 255, 0.035);
+      border-radius: 50%;
+      box-shadow:
+        0 0 90px rgba(45, 125, 232, 0.12),
+        inset 0 0 70px rgba(255, 255, 255, 0.018);
+      pointer-events: none;
+    }
+    html.intro-on .intro-screen.is-leaving { transform: translate3d(0, -104%, 0); }
+    html.intro-hold .hero-enter { animation-play-state: paused; }
+
+    .intro-mark { position: relative; width: 132px; height: 132px; display: flex; align-items: center; justify-content: center; }
+    .intro-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    .intro-ring circle {
+      fill: none;
+      stroke: url(#introGold);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 327;
+      stroke-dashoffset: 327;
+      animation: introDraw 1.25s var(--ease-cinematic) 0.1s forwards;
+    }
+    .intro-logo {
+      width: 76px; height: 76px; object-fit: contain;
+      opacity: 0;
+      transform: scale(0.82);
+      filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.45));
+      animation: introPop 0.9s var(--ease-cinematic) 0.35s forwards;
+    }
+    .intro-mark,
+    .intro-title,
+    .intro-sub,
+    .intro-skip { position: relative; z-index: 1; }
+    .intro-title, .intro-sub { opacity: 0; transform: translate3d(0, 14px, 0); animation: introUp 0.8s var(--ease-cinematic) forwards; }
+    .intro-title {
+      position: relative;
+      margin-top: 1.5rem;
+      color: transparent;
+      font-weight: 700;
+      font-size: clamp(4.5rem, 14vw, 7.8rem);
+      letter-spacing: -0.055em;
+      padding-left: 0;
+      line-height: 0.95;
+      background: linear-gradient(158deg, rgba(255,255,255,.72) 0%, rgba(210,236,255,.24) 30%, rgba(255,255,255,.08) 52%, rgba(173,224,255,.26) 76%, rgba(255,255,255,.58) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.72);
+      user-select: none;
+      animation-delay: 0.95s;
+    }
+    .intro-sub { margin-top: 0.75rem; color: var(--gold-light); font-size: clamp(0.72rem, 2vw, 0.82rem); font-weight: 500; letter-spacing: 0.26em; padding-left: 0.26em; text-transform: uppercase; animation-delay: 1.15s; }
+    .intro-skip {
+      position: absolute; bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px)); left: 50%;
+      transform: translateX(-50%);
+      padding: 0.45rem 1.1rem; border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.75); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+      cursor: pointer; transition: color 0.25s ease, border-color 0.25s ease;
+    }
+    .intro-skip:hover, .intro-skip:focus-visible { color: var(--gold-light); border-color: var(--gold-light); outline: none; }
+    @keyframes introDraw { to { stroke-dashoffset: 0; } }
+    @keyframes introPop { to { opacity: 1; transform: scale(1); } }
+    @keyframes introUp { to { opacity: 1; transform: translate3d(0, 0, 0); } }
+
     /* Accessibility: Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -820,6 +941,26 @@
   </style>
 </head>
 <body>
+
+  <!-- INTRO PEMBUKA -->
+  <div id="introScreen" class="intro-screen" aria-hidden="true">
+    <div class="intro-mark">
+      <svg class="intro-ring" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="introGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#D4AF37" />
+            <stop offset="100%" stop-color="#F2CE5B" />
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="52"></circle>
+      </svg>
+      <img class="intro-logo" src="logo-fusi-web.png" alt="" />
+    </div>
+    <p class="intro-title" data-text="DUTA FUSI">DUTA FUSI</p>
+    <p class="intro-sub">Angkatan Perdana 2026</p>
+    <button id="introSkip" type="button" class="intro-skip">Lewati</button>
+  </div>
+
 
   <!-- NAVBAR STICKY -->
   <header id="siteHeader" class="site-header fixed top-0 left-0 right-0 z-50 bg-[#062359]/85 backdrop-blur-md border-b border-white/10">
@@ -921,8 +1062,8 @@
       <!-- Komposisi Tipografi Editorial -->
       <div class="my-auto relative">
         <h1 class="hero-enter hero-enter-2 text-4xl sm:text-6xl md:text-[72px] font-bold leading-[1.04] tracking-[-0.025em] text-white max-w-4xl drop-shadow-[0_6px_24px_rgba(6,35,89,0.55)]">
-          Wajah Muda<br />
-          Keilmuan &amp;<br />
+          Dekat dengan Kampus<br />
+          Aktif dalam Keilmuan<br />
           <span class="relative inline-block text-[#F2CE5B]">
             Ushuluddin
             <span class="absolute left-0 right-0 -bottom-1.5 h-[3px] bg-[#2D7DE8] rounded-full"></span>
@@ -948,7 +1089,7 @@
 
       <div class="hero-enter hero-enter-4 flex items-end justify-between gap-4 border-t border-white/20 pt-5">
         <p class="text-[13px] sm:text-sm font-light text-white/90 max-w-md leading-[1.6]">
-          Representasi resmi mahasiswa Fakultas Ushuluddin dan Studi Islam UIN Maulana Malik Ibrahim Malang.
+          Representasi mahasiswa yang aktif membangun relasi dan komunikasi di Fakultas Ushuluddin dan Studi Islam UIN Malang.
         </p>
         <a href="#tentang" class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#F2CE5B] hover:text-white transition-colors duration-300 flex-shrink-0 drop-shadow-sm">
           <span>Scroll</span>
@@ -965,13 +1106,13 @@
     <div id="tentangInner" class="tentang-inner relative z-10 max-w-7xl mx-auto">
         <div class="max-w-4xl mx-auto text-center reveal">
           <p class="text-xs font-light tracking-[0.28em] uppercase text-[#F2CE5B] mb-4">
-            Tentang Kami
+            Paguyuban Duta FUSI
           </p>
           <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.15] tracking-[-0.02em] text-white">
-            Wajah Muda Keilmuan &amp;<br class="hidden sm:block" /> Komunikasi Fakultas.
+            Dekat dengan kampus.<br class="hidden sm:block" /> Aktif dalam keilmuan.
           </h2>
           <p class="mt-5 text-[14.5px] sm:text-base font-light text-white/88 leading-[1.7] max-w-[60ch] mx-auto">
-            Paguyuban Duta Fakultas Ushuluddin dan Studi Islam (FUSI) UIN Maulana Malik Ibrahim Malang Angkatan Perdana 2026 hadir sebagai jembatan komunikasi, citra positif, serta ruang kolaborasi kreatif di lingkungan kampus dan masyarakat.
+            Duta FUSI 2026 mempertemukan representasi mahasiswa Fakultas Ushuluddin dan Studi Islam dengan kegiatan, relasi, dan publikasi yang bergerak bersama civitas UIN Maulana Malik Ibrahim Malang.
           </p>
         </div>
 
@@ -1005,7 +1146,7 @@
                 <h3 class="division-title">Executive Board</h3>
                 <p class="division-kicker">Ketua · Sekretaris · Bendahara</p>
                 <p class="division-description">
-                  Pengarah kebijakan, tata kelola organisasi, koordinasi lintas divisi, dan persetujuan resmi.
+                  Menetapkan arah kerja, mengawal administrasi, dan menjaga koordinasi kepengurusan.
                 </p>
                 <span class="division-link"><span>Lihat anggota</span><span aria-hidden="true">→</span></span>
               </button>
@@ -1020,7 +1161,7 @@
                 <h3 class="division-title">Public Relations &amp; Partnerships</h3>
                 <p class="division-kicker">PRP · Relasi · Kemitraan</p>
                 <p class="division-description">
-                  Menjaga relasi eksternal, mengelola narahubung resmi, serta kerja sama media partner.
+                  Merawat relasi dengan civitas, media, dan mitra untuk mendukung kegiatan.
                 </p>
                 <span class="division-link"><span>Lihat anggota</span><span aria-hidden="true">→</span></span>
               </button>
@@ -1035,7 +1176,7 @@
                 <h3 class="division-title">Creative Media &amp; Communications</h3>
                 <p class="division-kicker">CMC · PDD · Publikasi Digital</p>
                 <p class="division-description">
-                  Mengelola media sosial resmi, desain visual, video, dokumentasi, dan konsistensi identitas biru-emas.
+                  Mengemas kegiatan, dokumentasi, dan publikasi agar identitas FUSI terbaca konsisten.
                 </p>
                 <span class="division-link"><span>Lihat anggota</span><span aria-hidden="true">→</span></span>
               </button>
@@ -1050,7 +1191,7 @@
                 <h3 class="division-title">People &amp; Talent Development</h3>
                 <p class="division-kicker">PTD · PSDM · Pengembangan</p>
                 <p class="division-description">
-                  Penguatan kapasitas internal, kekompakan tim, dan pendampingan peran seluruh anggota duta.
+                  Mengembangkan komunikasi, kepemimpinan, dan solidaritas melalui program internal.
                 </p>
                 <span class="division-link"><span>Lihat anggota</span><span aria-hidden="true">→</span></span>
               </button>
@@ -1072,10 +1213,10 @@
             Direktori Resmi
           </p>
           <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-[#062359] tracking-tight">
-            Kenalan dengan 10 Duta FUSI
+            Mengenal 10 Duta FUSI
           </h2>
           <p class="mt-3 text-sm font-light text-slate-600">
-            Arahkan kursor ke foto untuk membalik kartu secara 3D ke sisi Baju Hitam. Klik setiap kartu untuk melihat detail divisi dan gelar.
+            Di laptop, arahkan kursor ke foto untuk membalik kartu ke sisi Baju Hitam. Di HP, ketuk kartu untuk melihat kedua sisi foto, divisi, dan gelar.
           </p>
         </div>
 
@@ -1106,7 +1247,7 @@
             @dutafusiuinmlg
           </h2>
           <p class="mt-3 text-sm font-light text-white/80">
-            Ikuti dokumentasi, informasi kampus, dan keseruan kami di 5 platform resmi.
+            Temukan kegiatan, dokumentasi, dan informasi terbaru Duta FUSI di lima kanal berikut.
           </p>
         </div>
 
@@ -1331,7 +1472,7 @@
         title: "Winner",
         division: "CMC",
         divisionFull: "Creative Media & Communications",
-        role: "Produksi konten kreatif, strategi visual, dokumentasi resmi, dan penguatan citra digital Paguyuban Duta FUSI 2026.",
+        role: "Mengarahkan proses produksi konten dan dokumentasi melalui ide visual yang terencana.",
         coBadge: "",
         front: "Depan Web/albab.jpg",
         back: "Belakang Kompres/albab.webp",
@@ -1343,7 +1484,7 @@
         title: "Winner",
         division: "Executive Board",
         divisionFull: "Executive Board",
-        role: "Mengelola tata kelola keuangan organisasi, transparansi anggaran, serta representasi utama Paguyuban Duta FUSI 2026.",
+        role: "Mengelola pencatatan dan pertanggungjawaban keuangan setiap kegiatan organisasi.",
         coBadge: "Bendahara",
         front: "Depan Web/rara.jpg",
         back: "Belakang Kompres/rara.webp",
@@ -1355,7 +1496,7 @@
         title: "Runner Up 1",
         division: "CMC",
         divisionFull: "Creative Media & Communications",
-        role: "Mengelola media sosial resmi, desain visual, video, dokumentasi, dan konsistensi identitas biru-emas Duta FUSI 2026.",
+        role: "Mengolah materi media sosial, desain, dan video agar publikasi tetap teratur.",
         coBadge: "CO CMC",
         front: "Depan Web/mihad.jpg",
         back: "Belakang Kompres/mihad.webp",
@@ -1367,7 +1508,7 @@
         title: "Runner Up 1",
         division: "PRP",
         divisionFull: "Public Relations & Partnerships",
-        role: "Pengelolaan informasi publik, relasi mahasiswa, kemitraan eksternal, dan dukungan narahubung resmi kegiatan.",
+        role: "Menjadi penghubung informasi antara organisasi, mahasiswa, dan mitra kegiatan.",
         coBadge: "",
         front: "Depan Web/najia.jpg",
         back: "Belakang Kompres/najia.webp",
@@ -1379,7 +1520,7 @@
         title: "Runner Up 2",
         division: "Executive Board",
         divisionFull: "Executive Board",
-        role: "Pengarah kebijakan utama, tata kelola organisasi, dan koordinasi strategis lintas divisi Paguyuban Duta FUSI 2026.",
+        role: "Mengarahkan kebijakan organisasi serta memastikan koordinasi lintas divisi berjalan jelas.",
         coBadge: "Ketua",
         front: "Depan Web/arya.jpg",
         back: "Belakang Kompres/arya.webp",
@@ -1391,7 +1532,7 @@
         title: "Runner Up 2",
         division: "PTD",
         divisionFull: "People & Talent Development",
-        role: "Mendukung pengembangan bakat, pelatihan komunikasi, dan solidaritas internal tim Paguyuban Duta FUSI 2026.",
+        role: "Mengembangkan kemampuan komunikasi anggota dan memperkuat kebersamaan tim.",
         coBadge: "",
         front: "Depan Web/auna.jpg",
         back: "Belakang Kompres/auna.webp",
@@ -1403,7 +1544,7 @@
         title: "Favorit",
         division: "Executive Board",
         divisionFull: "Executive Board",
-        role: "Mengelola administrasi resmi, persuratan, dokumentasi rapat, dan ketertiban arsip Paguyuban Duta FUSI 2026.",
+        role: "Menata persuratan, notulensi rapat, dan arsip administrasi agar mudah ditelusuri.",
         coBadge: "Sekretaris",
         front: "Depan Web/wildan.jpg",
         back: "Belakang Kompres/wildan.webp",
@@ -1415,7 +1556,7 @@
         title: "Favorit",
         division: "PRP",
         divisionFull: "Public Relations & Partnerships",
-        role: "Menjaga relasi eksternal, mengelola narahubung resmi, serta kerja sama media partner Fakultas Ushuluddin dan Studi Islam.",
+        role: "Mengelola komunikasi eksternal dan menyiapkan kerja sama dengan mitra serta media.",
         coBadge: "CO PRP",
         front: "Depan Web/akifah.jpg",
         back: "Belakang Kompres/akifah.webp",
@@ -1427,7 +1568,7 @@
         title: "Berbakat",
         division: "CMC",
         divisionFull: "Creative Media & Communications",
-        role: "Mendukung publikasi digital, penulisan kreatif, produksi konten, dan dokumentasi visual resmi Duta FUSI 2026.",
+        role: "Menulis dan menyusun konten digital untuk mendukung dokumentasi kegiatan.",
         coBadge: "",
         front: "Depan Web/alzani.jpg",
         back: "Belakang Kompres/alzani.webp",
@@ -1439,7 +1580,7 @@
         title: "Berbakat",
         division: "PTD",
         divisionFull: "People & Talent Development",
-        role: "Penguatan kapasitas internal, kekompakan tim, dan pendampingan peran seluruh anggota Paguyuban Duta FUSI 2026.",
+        role: "Merancang pendampingan internal dan aktivitas pengembangan kemampuan anggota.",
         coBadge: "CO PTD",
         front: "Depan Web/rina.jpg",
         back: "Belakang Kompres/rina.webp",
@@ -1448,6 +1589,29 @@
     ];
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Intro pembuka: minimal tampil 2,1 dtk, menunggu gambar hero, batas aman 4,5 dtk
+    (function initIntro() {
+      const root = document.documentElement;
+      const screenEl = document.getElementById("introScreen");
+      if (!root.classList.contains("intro-on") || !screenEl) return;
+      let finished = false;
+      function finish() {
+        if (finished) return;
+        finished = true;
+        try { sessionStorage.setItem("fusiIntroSeen", "1"); } catch (e) {}
+        root.classList.remove("intro-hold");
+        screenEl.classList.add("is-leaving");
+        setTimeout(() => root.classList.remove("intro-on"), 1000);
+      }
+      const minTime = new Promise(r => setTimeout(r, 2100));
+      const loaded = new Promise(r => {
+        if (document.readyState === "complete") r(); else window.addEventListener("load", r, { once: true });
+      });
+      Promise.all([minTime, loaded]).then(finish);
+      setTimeout(finish, 4500);
+      document.getElementById("introSkip").addEventListener("click", finish);
+    })();
     const grid = document.getElementById("dutaGrid");
     const modal = document.getElementById("dutaModal");
     const closeModalBtn = document.getElementById("closeModal");
@@ -1808,7 +1972,7 @@
         heroContent.style.transform = `translate3d(0, ${contentY.toFixed(1)}px, 0)`;
         heroContent.style.opacity = contentOpacity.toFixed(3);
 
-        // 2. Sticky #tentang ("Wajah Muda Keilmuan") Curtain Parallax saat tertutup #duta
+        // 2. Sticky #tentang ("Dekat dengan Kampus") Curtain Parallax saat tertutup #duta
         if (dutaCurtain && tentangInner) {
           const curtainTop = dutaCurtain.getBoundingClientRect().top;
           const tRatio = Math.min(Math.max((vh - curtainTop) / vh, 0), 1);
@@ -1880,10 +2044,7 @@
     }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
 
     revealEls.forEach(el => revealObserver.observe(el));
-    setTimeout(() => {
-      revealEls.forEach(el => el.classList.add("visible"));
-      updateStickyOffsets();
-    }, 1400);
+    setTimeout(updateStickyOffsets, 1400);
 
     // Pause animasi ombak otomatis saat section berada di luar layar (hemat GPU/baterai)
     const offscreenObserver = new IntersectionObserver((entries) => {
